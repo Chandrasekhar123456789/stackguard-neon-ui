@@ -33,10 +33,16 @@ export default function Home() {
         <form onSubmit={handleSubmit(onSubmit)}>
           <label className="text-sm">Email</label>
           <Input {...register('email')} placeholder="you@domain.com" className="mt-2 mb-3" />
-          {errors.email && <div className="text-red-400 text-sm">{errors.email.message}</div>}
+          {errors.email?.message && (
+  <div className="text-red-400 text-sm">{String(errors.email.message)}</div>
+)}
+
           <label className="text-sm">Password</label>
           <Input {...register('password')} type="password" placeholder="Minimum 6 characters" className="mt-2 mb-3" />
-          {errors.password && <div className="text-red-400 text-sm">{errors.password.message}</div>}
+          {errors.password?.message && (
+  <div className="text-red-400 text-sm">{String(errors.password.message)}</div>
+)}
+
           <div className="mt-4 flex items-center justify-between gap-4">
             <Button type="submit">{mode === 'signin' ? 'Sign In' : 'Sign Up'}</Button>
             <button type="button" onClick={() => setMode(m => m === 'signin' ? 'signup' : 'signin')} className="text-sm underline"> {mode === 'signin' ? 'Create an account' : 'Already have one? Sign in'}</button>
